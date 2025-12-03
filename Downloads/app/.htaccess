@@ -1,0 +1,218 @@
+# <IfModule mod_rewrite.c>
+# RewriteEngine On
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^(.*)$ index.php/$1 [L]
+# </IfModule>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php81” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php81 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Options -Indexes
+# # ServerSignature Off
+
+# <IfModule mod_rewrite.c>
+# RewriteEngine On
+
+# # ------------------------------------------------------------
+# # FORCE HTTPS (if SSL installed)
+# # ------------------------------------------------------------
+# # RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# # ------------------------------------------------------------
+# # CI4 ROOT ROUTING (index.php is in root)
+# # ------------------------------------------------------------
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^(.*)$ index.php/$1 [L]
+
+# # ------------------------------------------------------------
+# # BLOCK MALWARE QUERY STRINGS
+# # ------------------------------------------------------------
+# RewriteCond %{QUERY_STRING} "(base64_|eval|shell|cmd|exec|system|passthru)" [NC]
+# RewriteRule ^ - [F]
+
+# # Block directory traversal attempts
+# RewriteCond %{REQUEST_URI} (\.\./|\.\.%2F) [NC]
+# RewriteRule ^ - [F]
+
+# # Block common hacking user agents
+# RewriteCond %{HTTP_USER_AGENT} (curl|wget|python|nikto|fuzz|sqlmap) [NC]
+# RewriteRule ^ - [F]
+
+# # Block double extensions (image.php.jpg)
+# RewriteRule .*\.(php|php5|phtml)\.(jpg|png|gif|zip|pdf)$ - [F]
+
+# # ------------------------------------------------------------
+# # PREVENT PHP EXECUTION IN UPLOADS
+# # ------------------------------------------------------------
+# RewriteRule ^uploads/.*\.php$ - [F]
+# RewriteRule ^assets/.*\.php$ - [F]
+
+# # ------------------------------------------------------------
+# # BLOCK SENSITIVE FILES
+# # ------------------------------------------------------------
+# <FilesMatch "\.(env|ini|log|sh|sql|bak|config|gitignore)$">
+#     Require all denied
+# </FilesMatch>
+# </IfModule>
+
+# # ------------------------------------------------------------
+# # SECURITY HEADERS + GOOGLE LOGIN FIX
+# # ------------------------------------------------------------
+# <IfModule mod_headers.c>
+#     Header always unset Cross-Origin-Opener-Policy
+#     Header always unset Cross-Origin-Embedder-Policy
+#     Header always unset X-Frame-Options
+
+#     Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+#     Header always set Cross-Origin-Embedder-Policy "unsafe-none"
+#     Header always set X-Frame-Options "ALLOWALL"
+
+#     Header always set X-XSS-Protection "1; mode=block"
+#     Header always set X-Content-Type-Options "nosniff"
+#     Header always unset X-Powered-By
+#     Header always unset Server
+# </IfModule>
+
+# # ------------------------------------------------------------
+# # CACHING FOR PERFORMANCE
+# # ------------------------------------------------------------
+# <IfModule mod_expires.c>
+#     ExpiresActive On
+#     ExpiresByType image/* "access plus 1 month"
+#     ExpiresByType text/css "access plus 1 month"
+#     ExpiresByType application/javascript "access plus 1 month"
+# </IfModule>
+
+
+
+
+
+
+
+
+
+
+
+# Options -Indexes
+# ServerSignature Off
+
+# <IfModule mod_rewrite.c>
+# RewriteEngine On
+
+# # CI4 root routing
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^(.*)$ index.php/$1 [L]
+# </IfModule>
+
+# # Block malware-like URLs
+# RewriteCond %{QUERY_STRING} "(base64_|eval|shell|cmd|exec|system|passthru)" [NC]
+# RewriteRule ^ - [F]
+
+# # Prevent PHP execution in assets/uploads
+# RewriteRule ^uploads/.*\.php$ - [F]
+# RewriteRule ^assets/.*\.php$ - [F]
+
+# # Block sensitive files
+# <FilesMatch "\.(env|ini|log|sh|sql|bak|config|gitignore)$">
+#     Require all denied
+# </FilesMatch>
+
+# # GOOGLE LOGIN HEADERS (SAFE MODE)
+# <IfModule mod_headers.c>
+#     Header always unset Cross-Origin-Opener-Policy
+#     Header always unset Cross-Origin-Embedder-Policy
+#     Header always unset X-Frame-Options
+
+#     Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups" env=REDIRECT_STATUS
+#     Header always set Cross-Origin-Embedder-Policy "unsafe-none" env=REDIRECT_STATUS
+#     Header always set X-Frame-Options "ALLOWALL" env=REDIRECT_STATUS
+
+#     Header always set X-XSS-Protection "1; mode=block"
+#     Header always set X-Content-Type-Options "nosniff"
+#     Header always unset X-Powered-By
+#     Header always unset Server
+# </IfModule>
+
+
+
+
+# # Options -Indexes
+# # ServerSignature Off
+
+# # <IfModule mod_rewrite.c>
+# # RewriteEngine On
+
+# # # ------------------------------------------------------------
+# # # CI4 ROUTING (index.php is in ROOT)
+# # # ------------------------------------------------------------
+# # RewriteCond %{REQUEST_FILENAME} !-f
+# # RewriteCond %{REQUEST_FILENAME} !-d
+# # RewriteRule ^(.*)$ index.php/$1 [L]
+# # </IfModule>
+
+# # # ------------------------------------------------------------
+# # # BLOCK MALWARE QUERY STRINGS (QuickHeal safe)
+# # # ------------------------------------------------------------
+# # RewriteCond %{QUERY_STRING} "(base64_|eval|shell|cmd|exec|system|passthru)" [NC]
+# # RewriteRule ^ - [F]
+
+# # # ------------------------------------------------------------
+# # # PREVENT PHP EXECUTION IN UPLOADS/ASSETS
+# # # ------------------------------------------------------------
+# # RewriteRule ^uploads/.*\.php$ - [F]
+# # RewriteRule ^assets/.*\.php$ - [F]
+# # RewriteRule ^public/uploads/.*\.php$ - [F]
+
+# # # ------------------------------------------------------------
+# # # BLOCK SENSITIVE FILES
+# # # ------------------------------------------------------------
+# # <FilesMatch "\.(env|ini|log|sh|sql|bak|config|gitignore)$">
+# #     Require all denied
+# # </FilesMatch>
+
+# # # ------------------------------------------------------------
+# # # GOOGLE SIGN-IN FIX (CRITICAL)
+# # # ------------------------------------------------------------
+# # <IfModule mod_headers.c>
+# #     Header always unset Cross-Origin-Opener-Policy
+# #     Header always unset Cross-Origin-Embedder-Policy
+# #     Header always unset X-Frame-Options
+
+# #     Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+# #     Header always set Cross-Origin-Embedder-Policy "unsafe-none"
+# #     Header always set X-Frame-Options "ALLOWALL"
+
+# #     Header always set X-XSS-Protection "1; mode=block"
+# #     Header always set X-Content-Type-Options nosniff
+# #     Header always unset X-Powered-By
+# #     Header always unset Server
+# # </IfModule>

@@ -1,0 +1,93 @@
+# <IfModule mod_rewrite.c>
+#     Options +FollowSymlinks
+#     RewriteEngine On
+#     RewriteBase /
+
+#     # ------------------------------------------------
+#     # Force HTTPS and remove www (non-www redirect)
+#     # ------------------------------------------------
+#     RewriteCond %{HTTPS} off [OR]
+#     RewriteCond %{HTTP_HOST} ^www\.nahatasports\.com [NC]
+#     RewriteRule ^(.*)$ https://nahatasports.com/$1 [L,R=301]
+
+#     # ------------------------------------------------
+#     # Pass Authorization and JSON requests
+#     # ------------------------------------------------
+#     RewriteCond %{HTTP:Authorization} .
+#     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+#     RewriteCond %{REQUEST_METHOD} ^(POST|PUT)$
+#     RewriteCond %{HTTP:Content-Type} ^application/json
+#     RewriteRule .* - [E=HTTP_JSON_REQUEST:true]
+
+#     # ------------------------------------------------
+#     # Standard front controller (e.g., CodeIgniter/Laravel style)
+#     # ------------------------------------------------
+#     RewriteCond %{REQUEST_FILENAME} !-f
+#     RewriteCond %{REQUEST_FILENAME} !-d
+#     RewriteRule ^([\s\S]*)$ index.php/$1 [L,NC,QSA]
+# </IfModule>
+
+# # ------------------------------------------------
+# # Browser caching for images, CSS, JS
+# # ------------------------------------------------
+# <IfModule mod_expires.c>
+#     ExpiresActive On
+#     ExpiresByType image/jpg "access plus 1 year"
+#     ExpiresByType image/jpeg "access plus 1 year"
+#     ExpiresByType image/gif "access plus 1 year"
+#     ExpiresByType image/png "access plus 1 year"
+#     ExpiresByType image/webp "access plus 1 year"
+#     ExpiresByType image/svg+xml "access plus 1 month"
+#     ExpiresByType text/css "access plus 1 month"
+#     ExpiresByType application/javascript "access plus 1 month"
+#     ExpiresByType application/x-javascript "access plus 1 month"
+#     ExpiresDefault "access plus 1 week"
+# </IfModule>
+
+# # ------------------------------------------------
+# # Gzip compression
+# # ------------------------------------------------
+# <IfModule mod_deflate.c>
+#     AddOutputFilterByType DEFLATE text/html text/plain text/xml
+#     AddOutputFilterByType DEFLATE text/css text/javascript
+#     AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+# </IfModule>
+
+# # ------------------------------------------------
+# # PHP handler (cPanel default)
+# # ------------------------------------------------
+# <IfModule mime_module>
+#     AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+# </IfModule>
+
+
+
+<IfModule mod_rewrite.c>
+    Options +FollowSymlinks
+    RewriteEngine On
+    RewriteBase /
+
+    # Ensure Authorization and JSON body work
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{REQUEST_METHOD} ^(POST|PUT)$
+    RewriteCond %{HTTP:Content-Type} ^application/json
+    RewriteRule .* - [E=HTTP_JSON_REQUEST:true]
+
+    # Standard front controller rewrite
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([\s\S]*)$ index.php/$1 [L,NC,QSA]
+</IfModule>
+# Block common malware/injection patterns (QuickHeal triggers)
+RewriteCond %{QUERY_STRING} "(base64_encode|base64_decode|eval|shell|cmd|exec|system|passthru)" [NC]
+RewriteRule ^ - [F]
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
